@@ -7,13 +7,15 @@
 ./build.ps1
 
 # 先把已发布的完整安装包解压到一个空目录，不写系统卸载项、快捷方式或个人配置
-./Captura-WXC-2026.11.07.1-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /EXTRACTONLY=1 /DIR="C:\Build\FullRuntime" /NOICONS /TASKS=""
+./Captura-WXC-2026.12.07-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /EXTRACTONLY=1 /DIR="C:\Build\FullRuntime" /NOICONS /TASKS=""
 
 # 使用完整运行文件重建安装包（提供微软签名的 VC++ x64 运行库安装文件）
 ./build.ps1 -RuntimeDirectory 'C:\Build\FullRuntime' -Setup -InnoCompiler 'C:\Program Files\Inno Setup 7\ISCC.exe' -VCRedist 'C:\Build\VC_redist.x64.exe'
 ```
 
 小快照不含 FFmpeg 和模型，不可直接作为完整安装包分发。完整运行文件应来自本仓库对应 Release。原始开发机安装目录及个人设置不会被脚本读取。
+
+`extensions/audio-stability` 包含独立缓冲 FIFO、管道写入完成、状态锁外排空和错误上报的接入脚本。`OwnershipChecks.cs` 可对旧/新回调做同一阻塞消费者测试，`EncodeChecks.cs` 使用合成双声道信号和纯色画面验证真实录制链路，`FailureChecks.cs` 验证视频录制时的音频写入错误不会被吞掉，`analyze_tone.py` 对合成文件解码后的波形进行连续性检查。测试不采集真实设备。补丁只改指定音频路径，保持既有 UI 和编码器参数。
 
 `extensions/localization` 包含中文补译词典、显示层补译逻辑和接入脚本。显示层保留绑定及内部编码器标识；原生文件/消息对话框仅针对审核过的固定提示文字插入翻译调用，文件筛选模式与参数保持原样。语言设置为英文时保留原文。`Checks.cs` 提供绑定、编辑值、技术名称和语言切换验证，`JitChecks.cs` 检查补丁后的方法可编译。
 

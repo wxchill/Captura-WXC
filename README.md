@@ -4,7 +4,7 @@
 
 ## 下载安装
 
-[点击下载安装包](https://github.com/wxchill/Captura-WXC/releases/download/v8.0.0-wxc.20261107.1/Captura-WXC-2026.11.07.1-Setup-x64.exe)，下载后双击安装。也可进入[版本下载页（Releases）](https://github.com/wxchill/Captura-WXC/releases/tag/v8.0.0-wxc.20261107.1)查看说明和校验文件。安装包包含 FFmpeg、ffprobe、独立 Python、本地中英文 OCR 和英译中模型，截图处理不需要自行搭建 Python 环境。缺少 Visual C++ 运行库时会调用安装包内的微软安装程序，需要管理员授权。
+[点击下载安装包](https://github.com/wxchill/Captura-WXC/releases/download/v8.0.0-wxc.20261207/Captura-WXC-2026.12.07-Setup-x64.exe)，下载后双击安装。也可进入[版本下载页（Releases）](https://github.com/wxchill/Captura-WXC/releases/tag/v8.0.0-wxc.20261207)查看说明和校验文件。安装包包含 FFmpeg、ffprobe、独立 Python、本地中英文 OCR 和英译中模型，截图处理不需要自行搭建 Python 环境。缺少 Visual C++ 运行库时会调用安装包内的微软安装程序，需要管理员授权。
 
 首次使用在主页面选择屏幕、麦克风和系统音频。默认全屏、10 FPS、不缩放、音频关闭，录像保存到当前用户“文档\Captura-WXC”。打开先显示主页面，点 × 收入托盘；完全退出请使用系统托盘右键菜单。快捷键全部禁用，仅鼠标控制。
 
@@ -22,6 +22,8 @@
 本地翻译模型支持英文到简体中文。联网翻译使用 MyMemory，会发送待翻译的文字，可能受服务额度限制。复杂背景、公式和小字号的识别或覆盖翻译需要人工核对。
 
 ## 发布版修复
+
+2026.12.07 音频稳定性更新：采集回调复制独立音频块，使用单一后台线程按顺序写入；暂停和正常结束先排空数据，避免缓冲覆盖、乱序及尾音丢失。持续积压或写入失败会提示并停止。旧版覆盖问题和修复后的顺序完整性已通过无设备采集的测试复现与验证，真实 H.264/AAC 合成录制也通过了连续性检查。
 
 1. 修正 FFmpeg 备用路径，把可执行文件所在目录与文件名正确拼接。
 2. 独立使用 `%APPDATA%\CapturaWXC` 配置目录；移动安装位置后只修复失效的编码器路径，保留其他偏好。损坏的配置会先留存再重建。
